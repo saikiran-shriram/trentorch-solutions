@@ -16,4 +16,15 @@ def matmul_from_scratch(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     row-dot-column mechanism directly, once, before relying on a
     library to do it for the rest of the curriculum.
     """
-    return np.dot(a,b)
+    m, k = a.shape
+    k, n = b.shape
+    if a.shape[1] != b.shape[0]:
+        raise ValueError(...)
+    result = np.zeros((m,n))
+    for i in range(m) :
+        for j in range(n) :
+            total = 0
+            for p in range(k):
+                total += a[i, p] * b[p, j]
+            result[i][j] = total
+    return result
