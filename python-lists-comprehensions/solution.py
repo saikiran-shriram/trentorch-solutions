@@ -96,7 +96,7 @@ def normalize(values: list, eps: float) -> list:
         return []
     result = [0] * len(values)
     mean = sum(values)/len(values)
-    for i in range(len(values)) : 
-        variance = sum((v - mean)**2 for v in values) / len(values)
+    variance = sum((v - mean)**2 for v in values) / len(values)
+    for i in range(len(values)) :   
         result[i] = (values[i] - mean)/ math.sqrt(variance + eps) 
     return result
